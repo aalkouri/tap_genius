@@ -34,13 +34,15 @@ Whack-a-mole, RC Mayhem (lane-per-player RC car race with ramps, spikes, oil), P
 
 ## Hosting
 
-The site is https://tap.alkouri.com. **Which host serves it is not confirmed.** Three sources disagree:
+The site is https://tap.alkouri.com, served from **DigitalOcean** (confirmed by the owner). `games-server` is that DigitalOcean host, and it is also where Island Night runs. The README's EC2 and CloudFront notes are out of date.
 
-- `games-server` (the same server as Island Night). There the `tap-genius` service on port 8081 is disabled, its pull cron is commented out as paused on 2026-11-27, and Caddy proxies the domain to 127.0.0.1:8081. A Dec 2 session restarted the service and the site came back, but it won't start on a reboot.
-- The README says EC2 (`t3.micro`, us-west-1) with CloudFront in front.
-- `CLAUDE.md` says DigitalOcean.
+On `games-server`:
+- The `tap-genius` service runs on port 8081, in `/opt/tap-genius`. A Dec 2 session restarted it and the site came back.
+- The service is disabled, so it won't start after a reboot. An admin has to run `sudo systemctl enable tap-genius`.
+- The pull cron was commented out as paused on 2026-11-27, so pushes to `main` don't deploy by themselves. Deploy by hand with `bash ~/tap-genius-pull.sh` as `deploy`.
+- Caddy proxies the domain to 127.0.0.1:8081.
 
-Confirm the host before deploying. `CLAUDE.md` has the deploy steps that were in use on games-server; don't stop that server or touch the `game` service, which runs Island Night.
+Never stop the server or touch the `game` service, which runs Island Night.
 
 ## Store status
 
