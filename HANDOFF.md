@@ -38,6 +38,11 @@ The live server is `games-server` (see `CLAUDE.md` for the deploy steps). Tap Ge
 
 Note: the README says the host is EC2 (`t3.micro`, us-west-1), but `CLAUDE.md` says DigitalOcean. Confirm which is current before relying on either.
 
+## Store status
+
+- Android: the old Google Play Console account was closed for inactivity and can't be reactivated. A new account has been opened under a different Google account (address kept out of this repo). Setup is still to do.
+- iOS: not yet submitted. The App ID (`com.alkouri.tapgenius`) and Team ID steps are still to do on the owner's side. The owner has no Mac; the build runs through cloud CI.
+
 ## Open items
 
 - _Not known from the repo. Fill in: anything half-done, bugs you've seen, next ideas._
