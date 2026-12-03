@@ -49,9 +49,19 @@ Never stop the server or touch the `game` service, which runs Island Night.
 - Android: the old Google Play Console account was closed for inactivity and can't be reactivated. A new account has been opened under a different Google account (address kept out of this repo). Setup is still to do.
 - iOS: not yet submitted. The App ID (`com.alkouri.tapgenius`) and Team ID steps are still to do on the owner's side. The owner has no Mac; the build runs through cloud CI.
 
-## Open items
+## Open items (from the 2026-12-03 history review)
 
-- _Not known from the repo. Fill in: anything half-done, bugs you've seen, next ideas._
+1. Confirm the host is DigitalOcean (done), then decide whether to restart and re-enable `tap-genius.service` on `games-server`. The pull cron is paused.
+2. The Nov 16 deploy was never verified. Check the startup test and `/stats` after the next deploy.
+3. Android: the Play account must be recreated before a release (see Store status).
+4. iOS: App ID and TestFlight steps are on the owner's side (no Mac; cloud CI; the owner has an iPhone).
+
+## Standing rules (from the owner's messages)
+
+- Fast-forward `main` after every pushed change, without asking (Nov 15). Keep this file and `CLAUDE.md` in step with that.
+- Keep the stats password out of the repo; it is set through the local chat only.
+- Don't invent passwords or secrets. Prefer open-source tools.
+- Private by default; join by code.
 
 ## Last session
 
